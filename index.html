@@ -113,6 +113,15 @@ textarea{min-height:90px;resize:vertical}
 .fab svg{width:34px;height:34px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.box{position:relative;background:var(--card);color:var(--ink);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){.sheet{align-items:center}.box{border-radius:26px}}
+.box h3{margin:0 0 4px;font-size:22px}
+.box .btn{width:100%;margin-top:10px}
+.box .callbtn{background:#000;color:#fff;border:2px solid var(--blue);box-shadow:none}
+.box .x{position:absolute;right:12px;top:10px;border:0;background:transparent;color:var(--ink);font-size:30px;line-height:1;cursor:pointer;padding:6px 12px}
+.box .pick{font-weight:600;font-size:14px;color:var(--muted);margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -181,18 +190,28 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
 
   <div class="final">
     <h2>Clean clothes are one message away.</h2>
-    <p>Chat with us on WhatsApp: 0708297298</p>
+    <p>WhatsApp or call us: 0708297298 · 0141405897</p><div class="cta" style="justify-content:center;margin-bottom:14px"><a class="btn ghost" href="tel:+254708297298">Call 0708297298</a><a class="btn ghost" href="tel:+254141405897">Call 0141405897</a></div>
     <a class="btn wa" href="#"><svg class="i"><use href="#w"/></svg>Book on WhatsApp</a>
   </div>
 </main>
 
+<div class="sheet" id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Choose how to reach us">
+  <button class="x" id="xs" aria-label="Close">×</button>
+  <h3>Book with Romankid</h3>
+  <p class="note" style="margin:0">Pick a number. Your message is ready to send.</p>
+  <a class="btn" id="s1" target="_blank" rel="noopener"><svg class="i"><use href="#w"/></svg>WhatsApp 0708297298</a>
+  <a class="btn" id="s2" target="_blank" rel="noopener"><svg class="i"><use href="#w"/></svg>WhatsApp 0141405897</a>
+  <p class="pick">Prefer to talk?</p>
+  <a class="btn callbtn" href="tel:+254708297298">Call 0708297298</a>
+  <a class="btn callbtn" href="tel:+254141405897">Call 0141405897</a>
+</div></div>
 <a class="fab wa" href="#" aria-label="Chat on WhatsApp"><svg><use href="#w"/></svg></a>
-<footer>Romankid Laundry Service · WhatsApp 0708297298</footer>
+<footer>Romankid Laundry Service · WhatsApp or call 0708297298 · 0141405897</footer>
 
 <script>
 var NUM="254708297298";
-function wa(m){return "https://wa.me/"+NUM+"?text="+encodeURIComponent(m)}
-function setLink(a,m){a.href=wa(m);a.target="_blank";a.rel="noopener"}
+function wa(m,n){return "https://wa.me/"+(n||NUM)+"?text="+encodeURIComponent(m)}
+function setLink(a,m){a.href=wa(m);a.dataset.msg=m}
 var D={
  weight:["By weight",[["Below 7 kg","Ksh 50 per kg","Ksh 50/kg"],["7 kg basket","","Ksh 300"],["8 kg basket","","Ksh 350"],["9 kg basket","","Ksh 400"],["10–12 kg","","Ksh 470"],["13–16 kg","","Ksh 570"],["17–20 kg","","Ksh 770"]]],
  items:["Bedding & household",[["Duvet 4×6","","Ksh 300"],["Duvet 5×6","","Ksh 350"],["Duvet 6×6","","Ksh 400"],["Towel, big","","Ksh 80"],["Towel, small","","Ksh 50"],["Blanket","","Ksh 150"],["Bedsheets","per pair","Ksh 100"],["Curtains","per pair","Ksh 100"],["Bedcover","","Ksh 100"],["Shoes","per pair","Ksh 50"]]],
@@ -210,14 +229,14 @@ function panel(){
   p.dataset.k=cur;
   D[cur][1].forEach(function(r){
     var m="Hello Romankid, I’d like to book: "+r[0]+(r[1]?" ("+r[1]+")":"")+" at "+r[2]+".";
-    h+='<a class="row" target="_blank" rel="noopener" href="'+wa(m)+'"><span class="name">'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</span><span class="price">'+r[2]+'</span></a>';
+    h+='<a class="row" data-msg="'+m+'" href="'+wa(m)+'"><span class="name">'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</span><span class="price">'+r[2]+'</span></a>';
   });
   p.innerHTML=h;
 }
 tabs();panel();
 
 var bk=[["7","Ksh 300"],["8","Ksh 350"],["9","Ksh 400"]],bh="";
-bk.forEach(function(b){bh+='<a class="bk" target="_blank" rel="noopener" href="'+wa("Hello Romankid, I’d like to book the "+b[0]+" kg laundry basket at "+b[1]+".")+'"><b>'+b[0]+' kg</b><span>'+b[1]+'</span><small>Tap to book</small></a>'});
+bk.forEach(function(b){bh+='<a class="bk" data-msg="'+("Hello Romankid, I’d like to book the "+b[0]+" kg laundry basket at "+b[1]+".")+'" href="'+wa("Hello Romankid, I’d like to book the "+b[0]+" kg laundry basket at "+b[1]+".")+'"><b>'+b[0]+' kg</b><span>'+b[1]+'</span><small>Tap to book</small></a>'});
 document.getElementById("baskets").innerHTML=bh;
 
 var sv=document.getElementById("sv"),so="";
@@ -242,8 +261,21 @@ function send(){
 ["kg"].forEach(function(i){document.getElementById(i).addEventListener("input",upd)});
 ["nm","sv","dt"].forEach(function(i){var e=document.getElementById(i);e.addEventListener("input",send);e.addEventListener("change",send)});
 upd();send();
+var sh=document.getElementById("sheet");
+function openSheet(m){
+  var a=document.getElementById("s1"),b=document.getElementById("s2");
+  a.href=wa(m,"254708297298");b.href=wa(m,"254141405897");
+  sh.hidden=false;document.getElementById("xs").focus();
+}
+function closeSheet(){sh.hidden=true}
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a[data-msg]");
+  if(a){e.preventDefault();openSheet(a.dataset.msg);return}
+  if(e.target===sh||e.target.id==="xs")closeSheet();
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
 var hello=wa("Hello Romankid, I’d like to know more about your laundry service.");
-[].forEach.call(document.querySelectorAll("a.wa"),function(a){a.href=hello;a.target="_blank";a.rel="noopener"});
+[].forEach.call(document.querySelectorAll("a.wa"),function(a){setLink(a,"Hello Romankid, I’d like to know more about your laundry service.")});
 </script>
 </body>
 </html>
